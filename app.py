@@ -45,23 +45,19 @@ def extract(req: InvoiceRequest):
                 break
 
     # -------- Amount --------
-    amount_patterns = [
- 	  r"(?:Grand\s*Total|Invoice\s*Total|Total\s*Due|Amount\s*Due|Balance\s*Due|Total|Amount|Payable)\s*[:=\-]?\s*(?:USD|EUR|GBP)?\s*([0-9]+(?:\.[0-9]{1,2})?)",
-
-   	 r"(?:USD|EUR|GBP)\s*([0-9]+(?:\.[0-9]{1,2})?)",
-
-   	 r"([0-9]+(?:\.[0-9]{1,2})?)\s*(?:USD|EUR|GBP)",
-
-  	 r"\b([0-9]{2,}(?:\.[0-9]{2})?)\b"
-   ]
-   for p in amount_patterns:
-   	 m = re.search(p, text, re.IGNORECASE)
-   	 if m:
-       		 value = m.group(1)
-
-         if value:
-              amount = float(value)
-              break          
+	 amount_patterns = [
+		 r"(?:Grand\s*Total|Invoice\s*Total|Total\s*Due|Amount\s*Due|Balance\s*Due|Total|Amount|Payable)\s*[:=\-]?\s*(?:USD|EUR|GBP)?\s*([0-9]+(?:\.[0-9]{1,2})?)",
+     		 r"(?:USD|EUR|GBP)\s*([0-9]+(?:\.[0-9]{1,2})?)",
+	 	 r"([0-9]+(?:\.[0-9]{1,2})?)\s*(?:USD|EUR|GBP)",
+         	 r"\b([0-9]{2,}(?:\.[0-9]{2})?)\b"
+   	]
+	for p in amount_patterns:
+		m = re.search(p, text, re.IGNORECASE)
+		if m:
+			 value = m.group(1)
+		 if value:
+			amount = float(value)
+			 break          
 
     # -------- Currency --------
     m = re.search(r"\b(USD|EUR|GBP)\b", text, re.IGNORECASE)
